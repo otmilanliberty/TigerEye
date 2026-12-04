@@ -5,20 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TigerEye | Retail Store Evaluation & Coaching System</title>
     <link rel="icon" type="image/png" href="./Logo.png" />
-<link rel="apple-touch-icon" href="./Logo.png" />
-    <!-- Tailwind CSS -->
+    <link rel="apple-touch-icon" href="./Logo.png" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Supabase JS v2 -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts: Space Grotesk & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-
     <script>
         tailwind.config = {
             theme: {
@@ -44,22 +38,10 @@
     </script>
     <style>
         .tiger-stripes {
-            background: repeating-linear-gradient(
-                -55deg,
-                #FFD100,
-                #FFD100 10px,
-                #0D0D0D 10px,
-                #0D0D0D 20px
-            );
+            background: repeating-linear-gradient(-55deg, #FFD100, #FFD100 10px, #0D0D0D 10px, #0D0D0D 20px);
         }
         .tiger-stripes-subtle {
-            background: repeating-linear-gradient(
-                -55deg,
-                rgba(255, 209, 0, 0.14),
-                rgba(255, 209, 0, 0.14) 8px,
-                transparent 8px,
-                transparent 16px
-            );
+            background: repeating-linear-gradient(-55deg, rgba(255, 209, 0, 0.14), rgba(255, 209, 0, 0.14) 8px, transparent 8px, transparent 16px);
         }
         @media print {
             .no-print { display: none !important; }
@@ -73,21 +55,14 @@
     </style>
 </head>
 <body class="bg-zinc-100 text-tiger-black font-sans antialiased min-h-screen flex flex-col">
-
-    <!-- Top Tiger Stripe Bar -->
     <div class="h-2 w-full tiger-stripes no-print"></div>
 
-    <!-- ========================================================= -->
-    <!-- HEADER / NAVBAR                                           -->
-    <!-- ========================================================= -->
     <header class="bg-tiger-black text-white sticky top-0 z-30 border-b-2 border-tiger-yellow shadow-lg no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
-
-                <!-- Brand Identity con logo.png -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <img src="./logo.png" alt="TigerEYE" class="w-11 h-11 rounded-full object-cover border-2 border-tiger-yellow bg-tiger-charcoal shrink-0 shadow-md" />
+                        <img src="./Logo.png" alt="TigerEYE" class="w-11 h-11 rounded-full object-cover border-2 border-tiger-yellow bg-tiger-charcoal shrink-0 shadow-md" />
                         <div>
                             <div class="flex items-center gap-2">
                                 <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white uppercase">
@@ -101,7 +76,6 @@
                         </div>
                     </div>
 
-                    <!-- Badge Cloud Mobile -->
                     <button type="button" id="saveIndicatorMobile" onclick="syncWithSupabase(true)" title="Stato connessione Supabase"
                         class="lg:hidden text-[11px] font-semibold bg-zinc-900 text-tiger-yellow border border-tiger-yellow/30 px-2.5 py-1 rounded-full flex items-center gap-1">
                         <i data-lucide="database" class="w-3.5 h-3.5"></i>
@@ -109,27 +83,21 @@
                     </button>
                 </div>
 
-                <!-- Supervisor & Store Config -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-tiger-charcoal p-2 rounded-xl border border-zinc-800">
                     <div class="flex items-center gap-2 flex-1 sm:flex-initial">
                         <i data-lucide="shield-check" class="w-4 h-4 text-tiger-yellow shrink-0"></i>
                         <label for="supervisorInput" class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold hidden sm:inline">Supervisor:</label>
-                        <input type="text" id="supervisorInput" placeholder="Nome Supervisor"
-                            onchange="updateConfig()"
+                        <input type="text" id="supervisorInput" placeholder="Nome Supervisor" onchange="updateConfig()"
                             class="bg-tiger-black text-sm font-bold text-tiger-yellow placeholder-zinc-500 border border-zinc-700 focus:border-tiger-yellow focus:outline-none rounded-lg px-2.5 py-1 w-full sm:w-40 transition">
                     </div>
-
                     <div class="h-5 w-px bg-zinc-700 hidden sm:block"></div>
-
                     <div class="flex items-center gap-2 flex-1 sm:flex-initial">
                         <i data-lucide="store" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-                        <input type="text" id="storeInput" placeholder="Nome Store"
-                            onchange="updateConfig()"
+                        <input type="text" id="storeInput" placeholder="Nome Store" onchange="updateConfig()"
                             class="bg-tiger-black text-sm font-medium text-white placeholder-zinc-500 border border-zinc-700 focus:border-tiger-yellow focus:outline-none rounded-lg px-2.5 py-1 w-full sm:w-44 transition">
                     </div>
                 </div>
 
-                <!-- Azioni Rapide -->
                 <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
                     <button type="button" id="cloudStatusDesktopBtn" onclick="syncWithSupabase(true)" title="Stato Supabase — clicca per sincronizzare ora"
                         class="hidden lg:flex items-center gap-1.5 px-2.5 py-2 text-[11px] font-bold bg-zinc-900 text-zinc-300 rounded-lg border border-zinc-700 hover:border-tiger-yellow transition shrink-0">
@@ -160,12 +128,10 @@
                         <i data-lucide="printer" class="w-4 h-4"></i>
                     </button>
                 </div>
-
             </div>
         </div>
     </header>
 
-    <!-- Intestazione solo Stampa -->
     <div class="hidden print:block p-6 border-b-2 border-tiger-black mb-6">
         <div class="flex justify-between items-end">
             <div>
@@ -179,12 +145,7 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MAIN WORKSPACE                                            -->
-    <!-- ========================================================= -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-        <!-- Navigazione Principale -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
             <div class="inline-flex p-1.5 bg-tiger-black rounded-xl shadow-sm self-start">
                 <button type="button" id="navBtnNewEval" onclick="switchTab('evaluate')"
@@ -206,7 +167,7 @@
                     <i data-lucide="users" class="w-4 h-4 text-tiger-black"></i>
                     <span>Gestisci Advisor (<span id="advisorCountLabel">0</span>)</span>
                 </button>
-                <button type="button" onclick="confirmClearAllData()" title="Azzera tutte le evaluation"
+                <button type="button" onclick="confirmClearAllData()" title="Azzera cache locale delle evaluation"
                     class="flex items-center gap-1.5 px-3 py-2.5 bg-white hover:bg-rose-50 text-rose-600 border border-zinc-300 hover:border-rose-200 text-xs font-bold rounded-xl shadow-xs transition">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Reset Voti</span>
@@ -214,13 +175,8 @@
             </div>
         </div>
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: NUOVA EVALUATION (8 PRINCIPI)                      -->
-        <!-- ========================================================= -->
         <section id="sectionEvaluate" class="space-y-6">
             <form id="evaluationForm" onsubmit="submitEvaluation(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                <!-- Colonna Sinistra -->
                 <div class="space-y-5">
                     <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-tiger-black relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1.5 bg-tiger-yellow"></div>
@@ -275,15 +231,13 @@
                                     </label>
                                     <span id="commentCharCount" class="text-[11px] font-semibold text-zinc-400">0 / 200</span>
                                 </div>
-                                <textarea id="evalCommentInput" rows="3" maxlength="200"
-                                    oninput="updateCharCount()"
+                                <textarea id="evalCommentInput" rows="3" maxlength="200" oninput="updateCharCount()"
                                     placeholder="Nota sintetica su punti di forza o focus..."
                                     class="w-full bg-zinc-50 border-2 border-zinc-300 focus:border-tiger-black focus:bg-white rounded-xl p-3 text-sm text-tiger-black focus:outline-none transition resize-none"></textarea>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Box Punteggio Live -->
                     <div class="bg-tiger-black text-white rounded-2xl p-6 shadow-md border-2 border-tiger-black">
                         <div class="flex items-center justify-between">
                             <div>
@@ -310,7 +264,6 @@
                         </div>
                     </div>
 
-                    <!-- Legenda dei 5 Livelli -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-zinc-200">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-tiger-black mb-3 flex items-center gap-1.5">
                             <i data-lucide="info" class="w-4 h-4 text-tiger-amber"></i>
@@ -341,7 +294,6 @@
                     </div>
                 </div>
 
-                <!-- Colonna Destra: 8 Principi -->
                 <div class="lg:col-span-2">
                     <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-zinc-200">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-zinc-100">
@@ -359,16 +311,10 @@
                         <div id="eightStepsFormContainer" class="space-y-4"></div>
                     </div>
                 </div>
-
             </form>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 2: RECAP & ANDAMENTO STORE                            -->
-        <!-- ========================================================= -->
         <section id="sectionRecap" class="hidden space-y-6">
-
-            <!-- Barra Filtri Dinamici -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-tiger-black no-print">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="flex items-center gap-2">
@@ -389,7 +335,6 @@
                                 <option value="ALL">Tutti i mesi</option>
                             </select>
                         </div>
-
                         <div>
                             <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Supervisor</label>
                             <select id="filterSupervisorSelect" onchange="renderRecap()"
@@ -397,7 +342,6 @@
                                 <option value="ALL">Tutti i Supervisor</option>
                             </select>
                         </div>
-
                         <div>
                             <label class="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Advisor</label>
                             <select id="filterAdvisorSelect" onchange="renderRecap()"
@@ -409,7 +353,6 @@
                 </div>
             </div>
 
-            <!-- KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-tiger-black text-white rounded-2xl p-5 shadow-md border-2 border-tiger-black relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 tiger-stripes-subtle rounded-bl-full pointer-events-none"></div>
@@ -476,7 +419,6 @@
                 </div>
             </div>
 
-            <!-- Grafici -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-zinc-200 print-border">
                     <div class="flex items-center justify-between mb-4">
@@ -503,28 +445,24 @@
                 </div>
             </div>
 
-            <!-- Matrice Riepilogativa Advisor -->
             <div class="bg-white rounded-2xl shadow-sm border border-zinc-200 overflow-hidden print-border">
-                <div class="p-5 sm:p-6 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-display text-lg font-extrabold uppercase text-tiger-black">Matrice Performance Advisor</h3>
-                        <p class="text-xs text-zinc-500">Media per ciascuno degli 8 principi, media complessiva e livello raggiunto</p>
-                    </div>
+                <div class="p-5 sm:p-6 border-b border-zinc-100">
+                    <h3 class="font-display text-lg font-extrabold uppercase text-tiger-black">Matrice Performance Advisor</h3>
+                    <p class="text-xs text-zinc-500">Media per ciascuno degli 8 principi, media complessiva e livello raggiunto</p>
                 </div>
-
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-tiger-black text-white text-[11px] uppercase tracking-wider">
                                 <th class="py-3.5 px-4 font-bold">Advisor</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="VFTO">VFTO</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="Welcoming">Welc.</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="Connection">Conn.</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="Engage 5W">5W</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="S.M.B">SMB</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="RITUAL">Ritual</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="INSPIRE">Inspire</th>
-                                <th class="py-3.5 px-2.5 font-bold text-center" title="Check-Out">Chk-Out</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">VFTO</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">Welc.</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">Conn.</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">5W</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">SMB</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">Ritual</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">Inspire</th>
+                                <th class="py-3.5 px-2.5 font-bold text-center">Chk-Out</th>
                                 <th class="py-3.5 px-3 font-bold text-center">N°</th>
                                 <th class="py-3.5 px-4 font-bold text-right text-tiger-yellow">Media</th>
                                 <th class="py-3.5 px-4 font-bold">Livello</th>
@@ -535,7 +473,6 @@
                 </div>
             </div>
 
-            <!-- Storico Dettagliato Evaluation (SOLA LETTURA) -->
             <div class="bg-white rounded-2xl shadow-sm border border-zinc-200 overflow-hidden print-border">
                 <div class="p-5 sm:p-6 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -548,319 +485,9 @@
                         <p class="text-xs text-zinc-500">Le evaluation salvate sono immutabili per garantire trasparenza del coaching</p>
                     </div>
                 </div>
-
                 <div id="evalHistoryList" class="divide-y divide-zinc-100"></div>
             </div>
-
         </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-tiger-black text-zinc-400 py-4 px-4 sm:px-6 lg:px-8 border-t border-zinc-800 mt-10 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-            <p><strong class="text-white font-display">TigerEye</strong> — Retail Team Evaluation & Coaching System</p>
-            <p>Sincronizzazione Cloud Supabase • Valutazioni bloccate in sola lettura</p>
-        </div>
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- MODALE 1: GESTIONE ADVISOR                                -->
-    <!-- ========================================================= -->
-    <div id="advisorModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-lg w-full border-2 border-tiger-black shadow-2xl overflow-hidden">
-            <div class="bg-tiger-black text-white px-6 py-4 flex items-center justify-between border-b-2 border-tiger-yellow">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="users" class="w-5 h-5 text-tiger-yellow"></i>
-                    <h3 class="font-display text-base font-extrabold uppercase">Gestisci Team Advisor</h3>
-                </div>
-                <button type="button" onclick="closeAdvisorModal()" class="text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-                <form onsubmit="addAdvisor(event)" class="flex gap-2">
-                    <input type="text" id="newAdvisorNameInput" required placeholder="Nome e Cognome nuovo Advisor..."
-                        class="flex-1 bg-zinc-50 border-2 border-zinc-300 focus:border-tiger-black rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none">
-                    <button type="submit" class="px-4 py-2.5 bg-tiger-yellow hover:bg-tiger-yellowHover text-tiger-black font-bold text-xs uppercase rounded-xl transition shrink-0">
-                        Aggiungi
-                    </button>
-                </form>
-
-                <div id="advisorManagerList" class="divide-y divide-zinc-100 border border-zinc-200 rounded-xl overflow-hidden"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODALE 2: COPIA SUPERVISOR                                 -->
-    <!-- ========================================================= -->
-    <div id="cloneModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-lg w-full border-2 border-tiger-black shadow-2xl overflow-hidden">
-            <div class="bg-tiger-black text-white px-6 py-4 flex items-center justify-between border-b-2 border-tiger-yellow">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="copy-plus" class="w-5 h-5 text-tiger-yellow"></i>
-                    <h3 class="font-display text-base font-extrabold uppercase">Genera Copia per Supervisor</h3>
-                </div>
-                <button type="button" onclick="closeCloneModal()" class="text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4">
-                <p class="text-xs text-zinc-600 leading-relaxed">
-                    Scarica un file <strong>.html</strong> già precompilato con il nome del Supervisor e dello Store, collegato allo stesso database Supabase.
-                </p>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-zinc-700 mb-1">Nome Supervisor</label>
-                    <input type="text" id="cloneSupervisorName" placeholder="Es. Marco Rossi"
-                        class="w-full bg-zinc-50 border-2 border-zinc-300 focus:border-tiger-black rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-zinc-700 mb-1">Nome Store</label>
-                    <input type="text" id="cloneStoreName" placeholder="Es. Milano Duomo Flagship"
-                        class="w-full bg-zinc-50 border-2 border-zinc-300 focus:border-tiger-black rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none">
-                </div>
-
-                <div class="flex items-center gap-2 pt-2">
-                    <input type="checkbox" id="cloneIncludeEvaluations" class="rounded border-zinc-400 text-tiger-black focus:ring-0">
-                    <label for="cloneIncludeEvaluations" class="text-xs font-semibold text-zinc-700">Includi anche le evaluation locali già presenti in copia</label>
-                </div>
-
-                <div class="pt-3 flex justify-end gap-2">
-                    <button type="button" onclick="closeCloneModal()" class="px-4 py-2 text-xs font-bold text-zinc-600 hover:text-tiger-black">Annulla</button>
-                    <button type="button" onclick="downloadSupervisorClone()" class="px-4 py-2.5 bg-tiger-yellow hover:bg-tiger-yellowHover text-tiger-black font-extrabold text-xs uppercase rounded-xl transition">
-                        Scarica HTML Supervisor
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODALE 3: IMPORTA CSV                                     -->
-    <!-- ========================================================= -->
-    <div id="importModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-lg w-full border-2 border-tiger-black shadow-2xl overflow-hidden">
-            <div class="bg-tiger-black text-white px-6 py-4 flex items-center justify-between border-b-2 border-tiger-yellow">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="upload" class="w-5 h-5 text-tiger-yellow"></i>
-                    <h3 class="font-display text-base font-extrabold uppercase">Importa Evaluation da CSV</h3>
-                </div>
-                <button type="button" onclick="closeImportModal()" class="text-zinc-400 hover:text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4">
-                <p class="text-xs text-zinc-600 leading-relaxed">
-                    Seleziona un file <strong>.csv</strong> esportato da TigerEye o compatibile con i campi principali (Advisor, Supervisor, Data/Ora, 8 punteggi da 1 a 5, Note). Le nuove righe verranno aggiunte senza sovrascrivere le valutazioni esistenti.
-                </p>
-
-                <input type="file" id="csvFileInput" accept=".csv,text/csv"
-                    class="w-full text-xs text-zinc-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-tiger-black file:text-tiger-yellow hover:file:bg-zinc-800 cursor-pointer">
-
-                <div class="pt-3 flex justify-end gap-2">
-                    <button type="button" onclick="closeImportModal()" class="px-4 py-2 text-xs font-bold text-zinc-600 hover:text-tiger-black">Annulla</button>
-                    <button type="button" onclick="processCSVImport()" class="px-4 py-2.5 bg-tiger-yellow hover:bg-tiger-yellowHover text-tiger-black font-extrabold text-xs uppercase rounded-xl transition">
-                        Importa e Sincronizza
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
-
-    <!-- ========================================================= -->
-    <!-- APPLICAZIONE JAVASCRIPT                                   -->
-    <!-- ========================================================= -->
-    <script>
-        // Configurazione Supabase
-        const SUPABASE_URL = 'https://lccytdrbptwehbasdccv.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjY3l0ZHJicHR3ZWhiYXNkY2N2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTk1NDAsImV4cCI6MjA5MDU5NTU0MH0.KPVZ9g8q4u_n4xQ36X6Q4R_xR2kX8c3N0H2v9L7s1pM';
-
-        let supabaseClient = null;
-        try {
-            if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (err) {
-            console.warn('Supabase init fallback:', err);
-        }
-
-        const EIGHT_STEPS = [
-            { key: 'vfto', label: 'VFTO', desc: 'Visual, merchandising, ordine e prontezza dello spazio espositivo.' },
-            { key: 'welcoming', label: 'Welcoming', desc: 'Accoglienza calorosa, tempestiva e naturale all ingresso del cliente.' },
-            { key: 'connection', label: 'Connection', desc: 'Sintonia empatica, ascolto attivo e costruzione del rapporto.' },
-            { key: 'engage_5w', label: 'Engage 5W', desc: 'Indagine efficace tramite domande mirate (Who, What, When, Where, Why).' },
-            { key: 'smb', label: 'S.M.B', desc: 'Proposta di valore, storytelling prodotto e abbinamenti coerenti.' },
-            { key: 'ritual', label: 'RITUAL', desc: 'Esecuzione fluida del rituale di servizio e prova prodotto in store.' },
-            { key: 'inspire', label: 'INSPIRE', desc: 'Ispirazione autentica, consulenza su misura e upselling/cross-selling.' },
-            { key: 'check_out', label: 'Check-Out', desc: 'Chiusura curata, fidelizzazione, CRM/contatto e saluto memorabile.' }
-        ];
-
-        const LEVELS = [
-            { min: 0, max: 1.49, name: '1 - Below Expectations', short: 'Below Expectations', badgeClass: 'bg-rose-100 text-rose-800 border border-rose-200', chartColor: '#e11d48' },
-            { min: 1.5, max: 2.49, name: '2 - Need Guidance', short: 'Need Guidance', badgeClass: 'bg-amber-100 text-amber-900 border border-amber-200', chartColor: '#d97706' },
-            { min: 2.5, max: 3.49, name: '3 - Match Expectations', short: 'Match Expectations', badgeClass: 'bg-sky-100 text-sky-900 border border-sky-200', chartColor: '#0284c7' },
-            { min: 3.5, max: 4.49, name: '4 - Fully Indipendent', short: 'Fully Indipendent', badgeClass: 'bg-emerald-100 text-emerald-900 border border-emerald-200', chartColor: '#059669' },
-            { min: 4.5, max: 5.01, name: '5 - Peer Coach', short: 'Peer Coach', badgeClass: 'bg-tiger-yellow text-tiger-black border border-tiger-amber', chartColor: '#FFD100' }
-        ];
-
-        const STORAGE_KEY_CONFIG = 'tigereye_config_v1';
-        const STORAGE_KEY_ADVISORS = 'tigereye_advisors_v1';
-        const STORAGE_KEY_EVALS = 'tigereye_evaluations_v1';
-
-        let state = {
-            config: {
-                supervisor: '',
-                store: 'Onitsuka Tiger Milano'
-            },
-            advisors: [],
-            evaluations: []
-        };
-
-        let stepsChartInstance = null;
-        let trendChartInstance = null;
-
-        function getLevelInfo(avg) {
-            return LEVELS.find(l => avg >= l.min && avg <= l.max) || LEVELS[2];
-        }
-
-        function computeEvalAverage(ev) {
-            const sum = EIGHT_STEPS.reduce((acc, s) => acc + (Number(ev[s.key]) || 0), 0);
-            return sum / EIGHT_STEPS.length;
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'bg-tiger-black text-white border-l-4 border-emerald-400',
-                error: 'bg-tiger-black text-white border-l-4 border-rose-500',
-                info: 'bg-tiger-black text-white border-l-4 border-tiger-yellow'
-            };
-            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2 max-w-sm`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => toast.remove(), 260);
-            }, 3200);
-        }
-
-        function setCloudStatus(status, label) {
-            const dot = document.getElementById('cloudStatusDot');
-            const text = document.getElementById('cloudStatusText');
-            const mobileText = document.getElementById('cloudBadgeMobileText');
-            if (text) text.textContent = label;
-            if (mobileText) mobileText.textContent = status === 'online' ? 'Sync OK' : 'Cloud';
-            if (dot) {
-                dot.className = 'w-2 h-2 rounded-full ' + (
-                    status === 'online' ? 'bg-emerald-400' :
-                    status === 'error' ? 'bg-rose-500' : 'bg-amber-400'
-                );
-            }
-        }
-
-        function loadLocalState() {
-            try {
-                const rawConfig = localStorage.getItem(STORAGE_KEY_CONFIG);
-                if (rawConfig) state.config = { ...state.config, ...JSON.parse(rawConfig) };
-
-                const rawAdvisors = localStorage.getItem(STORAGE_KEY_ADVISORS);
-                if (rawAdvisors) state.advisors = JSON.parse(rawAdvisors);
-
-                const rawEvals = localStorage.getItem(STORAGE_KEY_EVALS);
-                if (rawEvals) state.evaluations = JSON.parse(rawEvals);
-            } catch (e) {
-                console.error('Error loading localStorage:', e);
-            }
-        }
-
-        function saveLocalState() {
-            try {
-                localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(state.config));
-                localStorage.setItem(STORAGE_KEY_ADVISORS, JSON.stringify(state.advisors));
-                localStorage.setItem(STORAGE_KEY_EVALS, JSON.stringify(state.evaluations));
-            } catch (e) {
-                console.error('Error saving localStorage:', e);
-            }
-        }
-
-        async function syncWithSupabase(showFeedback = false) {
-            if (!supabaseClient) {
-                setCloudStatus('error', 'Offline');
-                return;
-            }
-            setCloudStatus('syncing', 'Sincronizzo...');
-            try {
-                const { data: advRows, error: advErr } = await supabaseClient
-                    .from('advisors')
-                    .select('full_name, active')
-                    .order('full_name', { ascending: true });
-
-                if (advErr) throw advErr;
-
-                if (Array.isArray(advRows) && advRows.length > 0) {
-                    const activeNames = advRows.filter(r => r.active !== false).map(r => r.full_name);
-                    if (activeNames.length > 0) {
-                        state.advisors = activeNames;
-                    }
-                } else if (state.advisors.length > 0) {
-                    const payload = state.advisors.map(name => ({ full_name: name, active: true }));
-                    await supabaseClient.from('advisors').upsert(payload, { onConflict: 'full_name' });
-                }
-
-                const { data: evalRows, error: evalErr } = await supabaseClient
-                    .from('evaluations')
-                    .select('*')
-                    .order('evaluated_at', { ascending: false });
-
-                if (evalErr) throw evalErr;
-
-                if (Array.isArray(evalRows)) {
-                    state.evaluations = evalRows.map(r => ({
-                        id: r.id,
-                        advisor: r.advisor_name,
-                        supervisor: r.supervisor_name,
-                        dateTime: r.evaluated_at,
-                        vfto: Number(r.vfto),
-                        welcoming: Number(r.welcoming),
-                        connection: Number(r.connection),
-                        engage_5w: Number(r.engage_5w),
-                        smb: Number(r.smb),
-                        ritual: Number(r.ritual),
-                        inspire: Number(r.inspire),
-                        check_out: Number(r.check_out),
-                        comment: r.notes || ''
-                    }));
-                }
-
-                saveLocalState();
-                populateAdvisorSelects();
-                updateBadges();
-                setCloudStatus('online', 'Supabase OK');
-                if (showFeedback) showToast('Dati sincronizzati con Supabase', 'success');
-                if (!document.getElementById('sectionRecap').classList.contains('hidden')) {
-                    renderRecap();
-                }
-            } catch (err) {
-                console.warn('Supabase sync error:', err);
-                setCloudStatus('error', 'Locale');
-                if (showFeedback) showToast('Sync cloud non disponibile: uso dati locali', 'error');
-            }
-        }
-
-        function updateConfig() {
-            state.config.supervisor = document.getElementById('supervisorInput').value.trim();
-            state.config.store = document.getElementById('storeInput').value.trim() || 'Onitsuka Tiger Milano';
-            const supField = document.getElementById('evalSupervisorField');
-            if (supField && !supField.value.trim()) {
-                supField.
+    <footer class="bg-tiger-black text-zinc-400 py-4 px-4 sm:px-6 lg:px-
